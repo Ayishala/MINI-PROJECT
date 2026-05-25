@@ -1,10 +1,14 @@
 import streamlit as st
 import joblib
-model_nb = joblib.load('stress detection')
-st.title('stress detection') #creates a title in web app
-ip = st.text_input('Enter text:') #creates a text box in web app
-op = model_nb.predict([ip])
+
+model = joblib.load('sentiment_model')
+
+st.title('Sentiment Analysis')
+ip = st.text_input('Enter text:')
 if st.button('Predict'):
-  st.title(op[0])
-            
-          
+    op = model.predict([ip])
+    result = op[0]
+    if result == 'positive':
+        st.success(f'Sentiment: {result.upper()}')
+    else:
+        st.error(f'Sentiment: {result.upper()}')
